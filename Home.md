@@ -21,8 +21,7 @@ These analyses are performed within the software CANU before assembly. The input
 ###  Genome assembly of PacBio reads
 * Genome assembly on full PacBio long reads. This is done using the software CANU, a whole genome shotgun assembler. CANU is an overlap graph assembler specialized for PacBio-reads. This is a time-consuming step, it is assumed it will take about 17 hours, so it is important to be careful with the input settings of this analyze to avoid errors and a need to redo the analysis. 
 
-* The output of CANU is summarized in a report and contains histogram of read lengths, k-mers histogram for both raw and corrected reads, summary of corrected data as well as summary of contigs length and overlaps. Basic statistics that can be used to evaluate the quality of the assembly includes number of contigs and scaffolds (ideally same as the expected number of chromosomes), N50 and L50 values. Compare the results to the results presented in the article.
-
+* The output of CANU is summarized in a report and contains histogram of read lengths, k-mers histogram for both raw and corrected reads, summary of corrected data as well as summary of contigs length and overlaps. 
 * The analysis will be performed in uppmax and submitted as batch job, number of cores = 4. Input data: raw sequences in FASTAq format. Output: assembled genome, fasta format.
 
 ### Assembly correction using Illumina reads
