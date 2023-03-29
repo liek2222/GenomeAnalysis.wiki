@@ -29,3 +29,8 @@ These analyses are performed within the software CANU before assembly. The input
 * The software used for assembly correction is Pilon. After long read assembly using CANU, the Illumina short reads will be used to polish the assembly. Pilon is the software that will be used to correct the assembly produced by CANU. The aim is that the assembly after Pilon correction will be more continuous, contain fewer gaps and errors and more bases than before the correction. The improvements Pilon can do includes single base differences, small indels, larger indel block substitution events, gap filling and identification of local misassemblies, including optional opening of new gaps.
 
 * Input data: draft assembly of the genome of Durio zibethinus constructed using CANU, fasta format. Output data: improved assembly of the Durio zibethinus genome, fasta format.
+
+### Repeat masking 
+* The software RepeatMasker mask repeats, which is needed for accurate gene predictions. Many genomes contain regions of repetitive segments that doesn´t code for any functional protein and will make gene identification and gene annotation hard. To get more accurate gene predictions, such regions should be identified and masked before genome annotation. This is done using the software RepeatMaker after the assembly by CANU and correction using Pilon, but before annotation.
+
+* Input data, the assembled and corrected genome in fasta format. Output: masked genome assembly, fasta format.
