@@ -1,5 +1,6 @@
 # Project plan
 The paper in focus for this project is: The draft genome of the tropical fruit durian (Durio zibethinus), Tean Teh et al. 2017
+
 ## Basic analyses:
 * Reads preprocessing: trimming + quality check (before and after)
 * Genome assembly of PacBio reads
