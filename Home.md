@@ -16,7 +16,7 @@ Before this article was published, no complete genome of the durian fruit or any
 ## What type of analyses will you perform in order to answer these questions? And in which order? Which softwares will you use? Are there any time bottlenecks? If so, can you identify any analyses that will require longer times?
 
 ### Reads preprocessing: trimming + quality check
-These analyses are performed within the software CANU before assembly. The input PacBio reads are in FASTAq format.
+These analyses are performed within the software CANU before assembly. The input PacBio reads are in FASTAq format. CANU reports an output contig file containing quality scores for each contig. The higher the scores, the better quality. It will also output an assembly statistics file containing quality metrics such as N50, accuracy, completeness and redundancy. If some reads have low quality, these will be trimmed using the software FASTQC before assembly.
 
 ###  Genome assembly of PacBio reads
 * Genome assembly on full PacBio long reads. This is done using the software CANU, a whole genome shotgun assembler. CANU is an overlap graph assembler specialized for PacBio-reads. This is a time-consuming step, it is assumed it will take about 17 hours, so it is important to be careful with the input settings of this analyze to avoid errors and a need to redo the analysis. 
@@ -33,3 +33,18 @@ These analyses are performed within the software CANU before assembly. The input
 * The software RepeatMasker mask repeats, which is needed for accurate gene predictions. Many genomes contain regions of repetitive segments that doesn´t code for any functional protein and will make gene identification and gene annotation hard. To get more accurate gene predictions, such regions should be identified and masked before genome annotation. This is done using the software RepeatMaker after the assembly by CANU and correction using Pilon, but before annotation.
 
 * Input data, the assembled and corrected genome in fasta format. Output: masked genome assembly, fasta format.
+
+### Assembly quality assessment
+* The software that will be used for quality evaluation is Quast. Quast is a tool for quality evaluation of genome assemblies that works both with and without a reference genome, which is needed because there is no reference genome present for any Durian species.
+* Basic statistics that can be used to evaluate the quality of the assembly without a reference genome include number of contigs, size of the largest contig, N50 and L50 values and GC-content. These results will be compared to the results presented in the article. 
+
+
+### Structural and functional annotation:
+* This step aims at associate information with the genetic elements identified, i.e., the biological function of the elements.
+* The software that will be used here is BRAKER, a pipeline that combines GeneMark-ET and AUGUSTUS.
+* BRAKER should only be applied to sequences that have been softmasked for repeats.
+* BRAKER needs several modules to be loaded and flags of the paths to the software used in the pipeline to be able to run. 
+* BRAKER should be run on 8 cores.
+* Input data for BRAKER is the genome file (fasta) and RNA-sequences in bam format or FASTQ format. 
+* Output data of BRAKER is several different files containing information about the predicted genes. Detailed information about each file can be found under the header Output of BRAKER, in the link provided at the annotation page.
+
