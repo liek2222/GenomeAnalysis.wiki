@@ -57,8 +57,8 @@ These analyses are performed within the software CANU before assembly. The input
 ### Read counting and differential expression analyses (Htseq, DEseq2)
 * For the differential expression analyses, the software DESeq2 will be used. Information about to which extent genes are expressed is interesting because it can tell a lot about the features of the organism, how it has evolved and adapted to the environment it is living in. Before any expression analysis can be performed, the reads corresponding to different features must be counted. This because DESeq2 requires RNA-sequence data as integer counts. The software used for read counting is the python package HtSeq.
 * Htseq inputs: 
-1)	GTF or GFF3 annotation file for the predicted genes (output from BRAKER) This file contains information about the location, structure and id of each gene.
-2)	A BAM-file with the aligned sequences (output from STAR).
+    1)	GTF or GFF3 annotation file for the predicted genes (output from BRAKER) This file contains information about the location, structure and id of each gene.
+    2)	A BAM-file with the aligned sequences (output from STAR).
 * Htseq output: table with counts for each feature
 
 * DESeq2 input data: RNA-sequence data in matrix form, with integer count data.
