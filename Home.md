@@ -46,3 +46,24 @@ These analyses are performed within the software CANU before assembly. The input
 * BRAKER should be run on 8 cores.
 * Input data for BRAKER is the genome file (fasta) and RNA-sequences in bam format or FASTQ format. Output data of BRAKER is several different files containing information about the predicted genes. Detailed information about each file can be found under the header Output of BRAKER, in the link provided at the annotation page.
 
+
+### Mapping- Alignment using STAR
+* The purpose of the alignment is to place the expressed genes on the assembled genome. This is needed in for expression analysis to be performed. STAR also identifies splice-junctions (the region where two exons are joined after splicing), which is needed because it addresses the challenge with alternative splicing.
+* Input data: annotation file in GTF/GFF3 format (output from BRAKER), reference genome (the corrected assembly, output from Pilon), RNA-sequences in fastq format.
+* Output: BAM file with the aligned sequences  and a report presenting alignment statistics, such as how many of the reads that were aligned and how many that were not. This can be used to assess the quality of the alignment.
+
+
+
+### Read counting and differential expression analyses (Htseq, DEseq2)
+* For the differential expression analyses, the software DESeq2 will be used. Information about to which extent genes are expressed is interesting because it can tell a lot about the features of the organism, how it has evolved and adapted to the environment it is living in. Before any expression analysis can be performed, the reads corresponding to different features must be counted. This because DESeq2 requires RNA-sequence data as integer counts. The software used for read counting is the python package HtSeq.
+* Htseq inputs: 
+1)	GTF or GFF3 annotation file for the predicted genes (output from BRAKER) This file contains information about the location, structure and id of each gene.
+2)	A BAM-file with the aligned sequences (output from STAR).
+* Htseq output: table with counts for each feature
+
+* DESeq2 input data: RNA-sequence data in matrix form, with integer count data.
+* DESeq output: a table of differentially expressed genes, with associated fold-change values and p-values adjusted for multiple testing.
+
+
+
+
