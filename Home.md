@@ -24,3 +24,8 @@ These analyses are performed within the software CANU before assembly. The input
 * The output of CANU is summarized in a report and contains histogram of read lengths, k-mers histogram for both raw and corrected reads, summary of corrected data as well as summary of contigs length and overlaps. Basic statistics that can be used to evaluate the quality of the assembly includes number of contigs and scaffolds (ideally same as the expected number of chromosomes), N50 and L50 values. Compare the results to the results presented in the article.
 
 * The analysis will be performed in uppmax and submitted as batch job, number of cores = 4. Input data: raw sequences in FASTAq format. Output: assembled genome, fasta format.
+
+### Assembly correction using Illumina reads
+* The software used for assembly correction is Pilon. After long read assembly using CANU, the Illumina short reads will be used to polish the assembly. Pilon is the software that will be used to correct the assembly produced by CANU. The aim is that the assembly after Pilon correction will be more continuous, contain fewer gaps and errors and more bases than before the correction. The improvements Pilon can do includes single base differences, small indels, larger indel block substitution events, gap filling and identification of local misassemblies, including optional opening of new gaps.
+
+* Input data: draft assembly of the genome of Durio zibethinus constructed using CANU, fasta format. Output data: improved assembly of the Durio zibethinus genome, fasta format.
