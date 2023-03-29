@@ -67,17 +67,27 @@ These analyses are performed within the software CANU before assembly. The input
 
 ## Time frame:
 30/3-2/4 Running CANU
+
 3/4 Correct the assembly with Illumina reads
-5/4 Assembly quality assessment, 
-7-9/4 RepeatMasking, 
+
+5/4 Assembly quality assessment
+ 
+7-9/4 RepeatMasking
+ 
 10/4 Assembly quality assessment
+
 13/4 Done with the Genome assembly
+
 25/4 Done with the annotation
+
 26/4 Mapping, STAR alignment
+
 2/5 Read counting, Differential expression analysis
 
 11-17/5 Visualization, prepare for presentation
+
 17/5 Presentation uploaded to Studium
+
 23/5 Seminarium, presentation
 
 ## Data types and organization
@@ -88,7 +98,7 @@ The size of the assembled genome is approximately 700-800 Mb.
 
 * Each analysis will belong to a separate folder, with the following subfolders: input data, output data, metadata (containing information about all data used in the analysis). The analysis-folders will be numbered in the order that they are created (i.e., the order in which the analyses are performed)
 
-*Code will be kept separately from data and stored also in the repository. 
+* Code will be kept separately from data and stored also in the repository. 
 
 * All files will have informative names
 
