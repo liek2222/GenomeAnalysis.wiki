@@ -1,0 +1,1 @@
+Performed within the software CANU before assembly. The input PacBio reads are in FASTAq format.
