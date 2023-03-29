@@ -1,0 +1,25 @@
+# Project plan
+The paper in focus for this project is: The draft genome of the tropical fruit durian (Durio zibethinus), Tean Teh et al. 2017
+## Basic analyses:
+* Reads preprocessing: trimming + quality check (before and after)
+* Genome assembly of PacBio reads
+* Correct the assembly with Illumina reads.
+* Assembly quality assessment.
+* Structural and functional annotation.
+* Differential expression analyses.
+
+## What is the aim of your project? What question(s) do you want to answer with your research?
+
+Before this article was published, no complete genome of the durian fruit or any other member of the subfamily Helicteroidae was publicly available. Only the genomes of relatively distantly related plant species were available, for instance cacao, Theobroma cacao and different cotton species, such as Gossypium raimondii and Gossypium arboreum. The aim of the study is to perform a draft genome assembly of Durio zibethinus using PacBio as well as investigate the differences in gene expression (transcriptomics) between tissues isolated from two different cultivars of the durian species. 
+
+## What type of analyses will you perform in order to answer these questions? And in which order? Which softwares will you use? Are there any time bottlenecks? If so, can you identify any analyses that will require longer times?
+
+### Reads preprocessing: trimming + quality check
+These analyses are performed within the software CANU before assembly. The input PacBio reads are in FASTAq format.
+
+###  Genome assembly of PacBio reads
+* Genome assembly on full PacBio long reads. This is done using the software CANU, a whole genome shotgun assembler. CANU is an overlap graph assembler specialized for PacBio-reads. This is a time-consuming step, it is assumed it will take about 17 hours, so it is important to be careful with the input settings of this analyze to avoid errors and a need to redo the analysis. 
+
+* The output of CANU is summarized in a report and contains histogram of read lengths, k-mers histogram for both raw and corrected reads, summary of corrected data as well as summary of contigs length and overlaps. Basic statistics that can be used to evaluate the quality of the assembly includes number of contigs and scaffolds (ideally same as the expected number of chromosomes), N50 and L50 values. Compare the results to the results presented in the article.
+
+* The analysis will be performed in uppmax and submitted as batch job, number of cores = 4. Input data: raw sequences in FASTAq format. Output: assembled genome, fasta format.
