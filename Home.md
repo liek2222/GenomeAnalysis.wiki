@@ -18,6 +18,8 @@ Before this article was published, no complete genome of the durian fruit or any
 ### Reads preprocessing: trimming + quality check
 These analyses are performed within the software CANU before assembly. The input PacBio reads are in FASTAq format. CANU reports an output contig file containing quality scores for each contig. The higher the scores, the better quality. It will also output an assembly statistics file containing quality metrics such as N50, accuracy, completeness and redundancy. 
 
+
+
 ###  Genome assembly of PacBio reads
 * Genome assembly on full PacBio long reads. This is done using the software CANU, a whole genome shotgun assembler. CANU is an overlap graph assembler specialized for PacBio-reads. This is a time-consuming step, it is assumed it will take about 17 hours, so it is important to be careful with the input settings of this analyze to avoid errors and a need to redo the analysis. 
 
