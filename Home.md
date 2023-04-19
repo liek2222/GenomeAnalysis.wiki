@@ -36,6 +36,11 @@ These analyses are performed within the software CANU before assembly. The input
 
 ### Assembly quality assessment
 * The software that will be used for quality evaluation is Quast. Quast is a tool for quality evaluation of genome assemblies that works both with and without a reference genome, which is needed because there is no reference genome present for any Durian species.
+
+* Quast will be run on the assembly both before and after correction with Illumina reads.
+*For Illumina data, the quality will be assessed using FastQC and trimmed using trimmomatic. FastQC will be run both before and after trimming.
+
+
 * Basic statistics that can be used to evaluate the quality of the assembly without a reference genome include number of contigs, size of the largest contig, N50 and L50 values and GC-content. These results will be compared to the results presented in the article. 
 
 
