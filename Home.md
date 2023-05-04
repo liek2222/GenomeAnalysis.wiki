@@ -32,14 +32,14 @@ Before this article was published, no complete genome of the durian fruit or any
 
 ### Repeat masking 
 * The software RepeatMasker mask repeats, which is needed for accurate gene predictions. Many genomes contain regions of repetitive segments that doesn´t code for any functional protein and will make gene identification and gene annotation hard. To get more accurate gene predictions, such regions should be identified and masked before genome annotation. This is done using the software RepeatMaker after the assembly by CANU and correction using Pilon, but before annotation.
-* Input data, the assembled and corrected genome in fasta format. Output: masked genome assembly, fasta format.
+* Input data, the assembled and corrected genome in fasta format and a database containing the library of repetitives to mask. The library is generated for each scaffold using RepeatModeler. Output: masked genome assembly, fasta format.
 * Masking is required for BRAKER to be able to run, the software that will be used for the annotation. BRAKER should only be applied to sequences that have been softmasked for repeats.
 
 ### Assembly quality assessment
 * The software that will be used for quality evaluation is Quast. Quast is a tool for quality evaluation of genome assemblies that works both with and without a reference genome, which is needed because there is no reference genome present for any Durian species.
 
-* Quast will be run on the assembly both before and after correction with Illumina reads.
-*For Illumina data, the quality will be assessed using FastQC and trimmed using trimmomatic. FastQC will be run both before and after trimming.
+* Quast will be run on the assembly both before and after correction with Illumina reads. It will also be run after repeat masking.
+* For Illumina data, the quality will be assessed using FastQC and trimmed using trimmomatic. FastQC will be run both before and after trimming.
 
 
 * Basic statistics that can be used to evaluate the quality of the assembly without a reference genome include number of contigs, size of the largest contig, N50 and L50 values and GC-content. These results will be compared to the results presented in the article. 
