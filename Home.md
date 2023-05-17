@@ -1,5 +1,6 @@
 # Project plan
 The paper in focus for this project is: The draft genome of the tropical fruit durian (Durio zibethinus), Tean Teh et al. 2017
+Metadata associated with this project can be found here: https://www.ncbi.nlm.nih.gov/Traces/study/?acc=SRP117650&o=acc_s%3Aa
 
 ## Basic analyses:
 * Reads preprocessing: trimming + quality check (before and after)
@@ -47,10 +48,11 @@ Before this article was published, no complete genome of the durian fruit or any
 
 ### Structural and functional annotation:
 * This step aims at associate information with the genetic elements identified, i.e., the biological function of the elements.
-* The software that will be used here is BRAKER, a pipeline that combines GeneMark and AUGUSTUS to produce complete annotation of novel eukaryotic genomes. BRAKER provides both structural and functional annotation of the provided material. First, GeneMark-ETis used to predict locations splice sites based on homology models and statistical models. Then, AUGUSTUS is used to predict intron- and exon structures based on ab- initio prediction and the information provided by RNA-sequences. After the prediction, BRAKER searches for homologous sequences in protein databases and provides functional annotation.
+* The software that will be used here is BRAKER, a pipeline that combines GeneMark and AUGUSTUS to produce complete annotation of novel eukaryotic genomes. BRAKER provides both structural and functional annotation of the provided material. First, GeneMark-ETis used to predict locations splice sites based on homology models and statistical models. Then, AUGUSTUS is used to predict intron- and exon structures based on ab- initio prediction and the information provided by RNA-sequences. After the prediction, eggNOG is used to search for homologous sequences in protein databases and provides functional annotation.
 * BRAKER needs several modules to be loaded and flags of the paths to the software used in the pipeline to be able to run. 
 * BRAKER should be run on 8 cores.
-* Input data for BRAKER is the genome file (fasta) and RNA-sequences in bam format or FASTQ format. Output data of BRAKER is several different files containing information about the predicted genes. Detailed information about each file can be found under the header Output of BRAKER, in the link provided at the annotation page.
+* Input data for BRAKER is the genome file (fasta) and RNA-sequences in bam format or FASTQ format. Output data of BRAKER is several different files containing information about the predicted genes. Detailed information about each file can be found under the header Output of BRAKER, in the link provided at the annotation page. The main output is a gene prediction file, a GTF-file containing the genomic positions of predicted genes.
+* Input for eggNOG is the GTF-file produced by BRAKER together with a fasta files with the predicted coding sequences. This can be created from the output of BRAKER.
 
 
 ### Mapping- Alignment using STAR
